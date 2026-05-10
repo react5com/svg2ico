@@ -1,34 +1,23 @@
 cmake_minimum_required(VERSION 3.15)
 
 # Set the project name
-project(MyTemplate LANGUAGES CXX)
+project(Svg2Ico LANGUAGES CXX)
 
 # Define UNICODE
 add_definitions(-DUNICODE -D_UNICODE)
 
-# Add the library target
-add_library(MyTemplate STATIC)
-
-set_target_properties(MyTemplate PROPERTIES
-  DEBUG_POSTFIX "d"
-)
-target_compile_definitions(MyTemplate PRIVATE UNICODE _UNICODE)
-
-# Specify the source files for the library
-target_sources(MyTemplate
-  PRIVATE
-    Sample.h
-    Sample.cpp
-)
-
-# target_link_libraries(MyTemplate PUBLIC MyLibrary)
+# Add the header-only library target
+add_library(Svg2Ico INTERFACE)
 
 # Specify the include directories
-target_include_directories(MyTemplate
-  PUBLIC
+target_include_directories(Svg2Ico
+  INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
     $<INSTALL_INTERFACE:include>
 )
 
+# Link lunasvg dependency
+target_link_libraries(Svg2Ico INTERFACE lunasvg::lunasvg)
+
 # Set C++ standard
-target_compile_features(MyTemplate PRIVATE cxx_std_20)
+target_compile_features(Svg2Ico INTERFACE cxx_std_20)
