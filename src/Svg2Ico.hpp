@@ -97,15 +97,8 @@ namespace svg2ico
     for (int y = 0; y < size; ++y)
     {
       auto *row = dst + static_cast<std::size_t>(size - 1 - y) * xorStride;
-      for (int x = 0; x < size; ++x)
-      {
-        const auto srcOffset = static_cast<std::size_t>(y * size + x) * 4u;
-        const auto dstOffset = static_cast<std::size_t>(x) * 4u;
-        row[dstOffset + 0] = src[srcOffset + 2];
-        row[dstOffset + 1] = src[srcOffset + 1];
-        row[dstOffset + 2] = src[srcOffset + 0];
-        row[dstOffset + 3] = src[srcOffset + 3];
-      }
+      const auto *srcRow = src + static_cast<std::size_t>(y) * xorStride;
+      std::copy_n(srcRow, xorStride, row);
     }
 
     return image;
